@@ -1,0 +1,26 @@
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      # Reverting to a small tolerance is safe if the time skew is fixed by other means
+      # or if the base system uses a sync mechanism. If not, use 1.0 or higher.
+      transform_tolerance: 1.0 
+      
+      obstacle_layer:
+        # CRITICAL FIX: Add the new LaserScan source to the list
+        observation_sources: scan ir_scan 
+        
+        # Configuration for the new /ir_scan topic
+        ir_scan:
+          topic: /ir_scan
+          data_type: "LaserScan"
+          clearing: False # IR is usually for marking only
+          marking: True
+          min_obstacle_height: 0.001 # CRITICAL: Needs to be near zero for table legs
+          max_obstacle_height: 0.15 # Max height to mark a low obstacle
+          obstacle_range: 0.20 # The maximum reliable range of the IR sensors
+          raytrace_range: 0.0 # No clearing
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      transform_tolerance: 1.0
